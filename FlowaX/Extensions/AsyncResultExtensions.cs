@@ -1,4 +1,5 @@
 ﻿using FlowaX.Core;
+using System;
 
 namespace FlowaX.Extensions;
 
@@ -34,5 +35,39 @@ public static class AsyncResultExtensions
             _ => throw new InvalidOperationException("Ungültiger Zustand")
         };
     }
-}
 
+    public static async Task<Result<T>> TapAsync<T>(
+        this Task<Result<T>> task,
+        Func<T, Task> onSuccess)
+    {
+        if (task == null) throw new ArgumentNullException(nameof(task));
+        if (onSuccess == null) throw new ArgumentNullException(nameof(onSuccess));
+
+        var result = await task.ConfigureAwait(false);
+        if (result is Success<T> success)
+        {
+            await onSuccess(success.Value).ConfigureAwait(false);
+        }
+
+        return result;
+    }
+
+    public static async Task<Result<T>> EnsureAsync<T>(
+        this Task<Result<T>> task,
+        Func<T, Task<bool>> predicate,
+        string errorMessage)
+    {
+        if (task == null) throw new ArgumentNullException(nameof(task));
+        if (predicate == null) throw new ArgumentNullException(nameof(predicate));
+        if (errorMessage == null) throw new ArgumentNullException(nameof(errorMessage));
+
+        var result = await task.ConfigureAwait(false);
+        return result switch
+        {
+            Success<T> s when await predicate(s.Value).ConfigureAwait(false) => result,
+            Success<T> _ => Result<T>.Failure(errorMessage),
+            Failure<T> f => Result<T>.Failure(f.Error),
+            _ => throw new InvalidOperationException("Ungültiger Zustand")
+        };
+    }
+}
