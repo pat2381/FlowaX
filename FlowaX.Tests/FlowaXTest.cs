@@ -29,7 +29,7 @@ namespace FlowaX.Tests
             // Simulierte asynchrone Funktion
             async Task<Result<int>> DoubleAsync(int x)
             {
-                await Task.Delay(100);  // Simulierte Verzögerung
+                await Task.Delay(100);  // Simulierte VerzÃ¶gerung
                 return Result<int>.Success(x * 2);
             }
 
@@ -48,6 +48,31 @@ namespace FlowaX.Tests
         
             Assert.False(result.IsSuccess);
             Assert.Equal("Fehler!", result.Error);
+        }
+
+        [Fact]
+        public void Should_Support_Linq_Query_Comprehension()
+        {
+            var result =
+                from x in Result<int>.Success(5)
+                from y in Result<int>.Success(2)
+                where x + y > 5
+                select x + y;
+
+            Assert.True(result.IsSuccess);
+            Assert.Equal(7, result.Value);
+        }
+
+        [Fact]
+        public void Should_Zip_Two_Results()
+        {
+            var left = Result<string>.Success("Hallo");
+            var right = Result<int>.Success(3);
+
+            var zipped = left.Zip(right, (word, count) => $"{word} {count}");
+
+            Assert.True(zipped.IsSuccess);
+            Assert.Equal("Hallo 3", zipped.Value);
         }
     }
 }

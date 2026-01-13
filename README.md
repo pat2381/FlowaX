@@ -20,6 +20,10 @@ Mit **FlowaX** kannst du **Exceptions vermeiden**, **Ergebnisse sicher verwalten
 ✔️ **Asynchrone Unterstützung:** `BindAsync`, `MapAsync`, `FromAsync` für `Task<Result<T>>`  
 ✔️ **Optionale Werte:** Unterstützung für `Maybe<T>`  
 ✔️ **Automatisches Exception-Handling:** Vermeide `try-catch`-Blöcke durch `From`-Methoden  
+✔️ **Validierung & Recovery:** `Ensure`, `Recover`, `MapError` für robuste Workflows  
+✔️ **Side-Effects & Aggregation:** `Tap`, `TapAsync`, `Sequence` für Logging und Batch-Operationen  
+✔️ **LINQ-Unterstützung:** `Select`, `SelectMany`, `Where` für Query Syntax  
+✔️ **Kombinationen & Konvertierung:** `Zip`, `ToMaybe` für Result- und Maybe-Flows  
 ✔️ **Unit-Test-Unterstützung:** Perfekt für xUnit, NUnit und MSTest
 
 ---
@@ -82,7 +86,5 @@ Console.WriteLine(result.IsSuccess ? $"Ergebnis: {result.Value}" : $"Fehler: {re
 
 ## **🌍 Lizenz**
 Dieses Projekt steht unter der MIT-Lizenz. Siehe LICENSE für Details.
-
-
 
 
